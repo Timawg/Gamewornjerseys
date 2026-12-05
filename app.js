@@ -93,7 +93,7 @@ function updateCollectionLayout() {
   const other = activeCollection === 'other';
   document.body.dataset.collection = activeCollection;
   $('main').id = other ? 'other-teams' : 'modo';
-  $('#page-title').innerHTML = `${other ? translated('otherTitle') : 'MODO'}<span class="title-period">.</span>`;
+  $('#page-title').textContent = other ? translated('otherTitle') : 'MODO';
   $('.intro-description').textContent = t(other ? 'otherIntro' : 'introDescription');
   $('.club-seal').hidden = other;
   $('.featured-section').hidden = other;
