@@ -1,5 +1,5 @@
 {
-  "researchedOn": "2026-11-21",
+  "researchedOn": "2026-12-05",
   "language": "sv",
   "sources": {
     "dickinson-captains": {
@@ -405,6 +405,54 @@
     "new-lindstrom-leader": {
       "title": "Brynäs IF: Staffan Tholson om Willy Lindström",
       "url": "https://www.brynas.se/article/gcz7ains0-1ekad/view"
+    },
+    "new-burstrom-stats": {
+      "title": "Elite Prospects: Anders Burströms grundserie och Kvalserien 2005/06",
+      "url": "https://www.eliteprospects.com/player/181/anders-burstrom"
+    },
+    "new-strandberg-stats": {
+      "title": "QuantHockey: Anders Strandbergs säsongsstatistik",
+      "url": "https://www.quanthockey.com/hockey-stats/fi/profile.php?player=85736"
+    },
+    "new-zetterberg-stats": {
+      "title": "Elite Prospects: Henrik Zetterbergs Allsvenskan och Kvalserien 1999/00",
+      "url": "https://www.eliteprospects.com/player/285/henrik-zetterberg"
+    },
+    "new-johnson-stats": {
+      "title": "Elite Prospects: Frölundas grundseriestatistik 2003/04",
+      "url": "https://www.eliteprospects.com/team/12/frolunda-hc/stats/2003-2004"
+    },
+    "new-wallin-stats": {
+      "title": "Elite Prospects: Niclas Wallins grundserie och slutspel 2004/05",
+      "url": "https://www.eliteprospects.com/player/745/niclas-wallin"
+    },
+    "new-sjoberg-stats": {
+      "title": "Elite Prospects: Peter Sjöbergs Division 1-statistik i CRIF 1983/84",
+      "url": "https://www.eliteprospects.com/team/269/clemensnas-hc/stats/all-time-season?league=division-1&sort=-a"
+    },
+    "new-mettovaara-playoffs": {
+      "title": "Elite Prospects: SM-slutspelets spelarstatistik 2001/02",
+      "url": "https://www.eliteprospects.com/league/elitserien/stats/2001-2002/playoffs"
+    },
+    "new-jonsson-stats": {
+      "title": "Elite Prospects: Luleås grundseriestatistik 1992/93",
+      "url": "https://www.eliteprospects.com/team/7/lulea-hf/stats/1992-1993?sort=tp"
+    },
+    "new-jonsson-playoffs": {
+      "title": "Elite Prospects: Luleås slutspelsstatistik 1992/93",
+      "url": "https://www.eliteprospects.com/team/7/lulea-hf/stats/1992-1993/playoffs?league=shl&sort=player"
+    },
+    "new-stenberg-stats": {
+      "title": "Elite Prospects: Tom Stenbergs säsongsstatistik",
+      "url": "https://www.eliteprospects.com/player/3269/tom-stenberg"
+    },
+    "new-lindstrom-stats": {
+      "title": "Eurohockey: Willy Lindströms grundserie och slutspel 1988/89",
+      "url": "https://www.eurohockey.com/player/19207-.html"
+    },
+    "new-johnson-playoffs": {
+      "title": "Elite Prospects: Frölundas slutspelsstatistik 2003/04",
+      "url": "https://www.eliteprospects.com/league/elitserien/stats/2003-2004/playoffs?sort=-player&team=12"
     }
   },
   "jerseys": {
@@ -594,11 +642,13 @@
     ],
     "other-20": [
       "new-burstrom-return",
-      "new-lulea-captains"
+      "new-lulea-captains",
+      "new-burstrom-stats"
     ],
     "other-21": [
       "new-strandberg-career",
-      "new-hammarby-archive"
+      "new-hammarby-archive",
+      "new-strandberg-stats"
     ],
     "other-22": [
       "new-boden-history"
@@ -608,32 +658,41 @@
     ],
     "other-24": [
       "new-zetterberg-timra",
-      "new-zetterberg-olympics"
+      "new-zetterberg-olympics",
+      "new-zetterberg-stats"
     ],
     "other-25": [
-      "new-frolunda-history"
+      "new-frolunda-history",
+      "new-johnson-stats",
+      "new-johnson-playoffs"
     ],
     "other-26": [
       "new-wallin-lockout",
       "new-wallin-brynas",
-      "new-carolina-cup"
+      "new-carolina-cup",
+      "new-wallin-stats"
     ],
     "other-27": [
       "new-crif-history",
-      "new-ronnskar-history"
+      "new-ronnskar-history",
+      "new-sjoberg-stats"
     ],
     "other-28": [
       "new-lulea-finns",
       "new-mettovaara-transfer",
-      "new-mettovaara-career"
+      "new-mettovaara-career",
+      "new-mettovaara-playoffs"
     ],
     "other-29": [
       "new-jonsson-programme",
-      "new-jonsson-champion"
+      "new-jonsson-champion",
+      "new-jonsson-stats",
+      "new-jonsson-playoffs"
     ],
     "other-30": [
       "new-kaif-roster",
-      "new-kaif-history"
+      "new-kaif-history",
+      "new-stenberg-stats"
     ],
     "other-31": [
       "new-vasby-promotion",
@@ -642,7 +701,8 @@
     "other-32": [
       "new-lindstrom-brynas-years",
       "new-lindstrom-programme",
-      "new-lindstrom-leader"
+      "new-lindstrom-leader",
+      "new-lindstrom-stats"
     ]
   }
 }
