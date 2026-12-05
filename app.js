@@ -101,7 +101,7 @@ function updateCollectionLayout() {
     if(tab.dataset.collection === activeCollection) tab.setAttribute('aria-current','page');
     else tab.removeAttribute('aria-current');
   });
-  $('footer > a').href = other ? '#other-teams' : '#modo';
+  $('.back-to-top').href = other ? '#other-teams' : '#modo';
 }
 
 function selectCollection(collection) {
