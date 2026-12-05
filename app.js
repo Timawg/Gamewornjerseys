@@ -36,7 +36,7 @@ const messages = {
     jerseyPhoto: '{name}, MoDo {season}, tröja, bild {index}', showPlayer: 'Visa {name}, {season}', viewNamedJersey: 'Visa {name} {season}, nummer {number}',
     jerseyAlt: '{name}, {team}-tröja {season}', photos: '{count} bilder', shown: '{count} tröjor visas', count: '{jerseys} tröjor · {players} spelare',
     openOriginalPhoto: 'Öppna originalbild {index} i en ny flik', fullPhoto: '{name} {season}, hela tröjan, bild {index}', photoOf: 'Bild {index} av {total}', openOriginal: 'Öppna original',
-    detailEyebrow: 'MODO HOCKEY · SAMLINGEN', jerseyNumber: 'Tröjnummer', season: 'Säsong', unspecified: 'Ej angiven', team: 'Lag',
+    detailEyebrow: 'MODO HOCKEY · SAMLINGEN', jerseyNumber: 'Tröjnummer', season: 'Säsong', unspecified: 'Ej angiven', unknownPlayer: 'Okänd spelare', team: 'Lag',
     detailFallback: 'En närmare titt på den här tröjan ur samlingen. Utforska originalbilderna för att se alla detaljer.', jumpPhotos: 'Gå till en tröjbild', jumpPhoto: 'Gå till bild {index}', photo: 'Bild {index}',
     loadError: 'Det gick inte att ladda samlingen. Uppdatera sidan och försök igen.'
   },
@@ -56,7 +56,7 @@ const messages = {
     jerseyPhoto: '{name} MoDo {season} jersey, photo {index}', showPlayer: 'Show {name}, {season}', viewNamedJersey: 'View {name} {season}, number {number}',
     jerseyAlt: '{name} {season}, {team} jersey', photos: '{count} photos', shown: '{count} jerseys shown', count: '{jerseys} jerseys · {players} players',
     openOriginalPhoto: 'Open original photo {index} in a new tab', fullPhoto: '{name} {season}, full jersey photo {index}', photoOf: 'Photo {index} of {total}', openOriginal: 'Open original',
-    detailEyebrow: 'MODO HOCKEY · THE COLLECTION', jerseyNumber: 'Jersey number', season: 'Season', unspecified: 'Not specified', team: 'Team',
+    detailEyebrow: 'MODO HOCKEY · THE COLLECTION', jerseyNumber: 'Jersey number', season: 'Season', unspecified: 'Not specified', unknownPlayer: 'Unknown player', team: 'Team',
     detailFallback: 'A closer look at this jersey from the collection. Explore the original photographs to see every detail.', jumpPhotos: 'Jump to jersey photo', jumpPhoto: 'Jump to photo {index}', photo: 'Photo {index}',
     loadError: 'The collection could not be loaded. Please refresh to try again.'
   }
@@ -67,6 +67,8 @@ const t = (key, values = {}) => messages[language][key].replace(/\{(\w+)\}/g, (_
 const kindKeys = {'Jersey':'jersey', 'Home jersey':'homeJersey', 'Away jersey':'awayJersey', 'Preseason jersey':'preseasonJersey', 'Blue jersey':'blueJersey'};
 const kindText = (jersey) => t(kindKeys[jersey.kind] || 'jersey');
 const descriptionText = (jersey) => jersey.descriptions?.[language] ?? jersey.description ?? '';
+const nameText = (jersey) => jersey.unknownPlayer ? t('unknownPlayer') : jersey.name;
+const seasonText = (jersey) => language === 'en' && /^\d{4}-talet$/.test(jersey.season) ? `${Number.parseInt(jersey.season,10)}s` : jersey.season;
 const translated = (key, values) => escapeHTML(t(key, values));
 let loadFailed = false;
 
@@ -121,12 +123,12 @@ function summary(jersey) {
 
 function renderHero() {
   $('#hero-slides').innerHTML = featured.map((j, i) => {
-    const parts = j.name.split(' '), first = parts.shift(), last = parts.join(' ');
-    return `<article class="hero-slide${i === currentSlide ? ' active' : ''}" aria-roledescription="${translated('slide')}" aria-label="${translated('slideLabel',{index:i+1,total:featured.length,name:j.name})}" aria-hidden="${i !== currentSlide}" ${i !== currentSlide ? 'inert' : ''}>
-      <div class="hero-copy" data-number="${j.number}"><div class="hero-meta"><span class="season-pill">${escapeHTML(j.season || 'MoDo Hockey')}</span><span>${translated('numberShort')} ${j.number} · ${escapeHTML(kindText(j))}</span></div><h3><span>${escapeHTML(first)}</span><span>${escapeHTML(last)}</span></h3><p class="hero-description">${escapeHTML(summary(j))}</p><button class="hero-view" type="button" data-open="${j.id}">${translated('viewJersey')} <span class="button-square" aria-hidden="true"></span></button></div>
-      <div class="hero-photos">${j.images.slice(0,2).map((path,n) => `<button type="button" class="hero-photo-button" data-photo-label="${translated('viewPhoto')}" data-open="${j.id}" data-photo="${n}" aria-label="${translated('viewNamedPhoto',{name:j.name,index:n+1})}">${jerseyImage(j,path,t('jerseyPhoto',{name:j.name,season:j.season,index:n+1}),i ? 'loading="lazy"' : 'fetchpriority="high"')}</button>`).join('')}</div></article>`;
+    const parts = nameText(j).split(' '), first = parts.shift(), last = parts.join(' ');
+    return `<article class="hero-slide${i === currentSlide ? ' active' : ''}" aria-roledescription="${translated('slide')}" aria-label="${translated('slideLabel',{index:i+1,total:featured.length,name:nameText(j)})}" aria-hidden="${i !== currentSlide}" ${i !== currentSlide ? 'inert' : ''}>
+      <div class="hero-copy" data-number="${j.number}"><div class="hero-meta"><span class="season-pill">${escapeHTML(seasonText(j) || 'MoDo Hockey')}</span><span>${translated('numberShort')} ${j.number} · ${escapeHTML(kindText(j))}</span></div><h3><span>${escapeHTML(first)}</span><span>${escapeHTML(last)}</span></h3><p class="hero-description">${escapeHTML(summary(j))}</p><button class="hero-view" type="button" data-open="${j.id}">${translated('viewJersey')} <span class="button-square" aria-hidden="true"></span></button></div>
+      <div class="hero-photos">${j.images.slice(0,2).map((path,n) => `<button type="button" class="hero-photo-button" data-photo-label="${translated('viewPhoto')}" data-open="${j.id}" data-photo="${n}" aria-label="${translated('viewNamedPhoto',{name:nameText(j),index:n+1})}">${jerseyImage(j,path,t('jerseyPhoto',{name:nameText(j),season:seasonText(j),index:n+1}),i ? 'loading="lazy"' : 'fetchpriority="high"')}</button>`).join('')}</div></article>`;
   }).join('');
-  $('#carousel-dots').innerHTML = featured.map((j,i) => `<button class="carousel-dot${i===currentSlide?' active':''}" type="button" data-slide="${i}" aria-label="${translated('showPlayer',{name:j.name,season:j.season})}" aria-current="${i===currentSlide}"></button>`).join('');
+  $('#carousel-dots').innerHTML = featured.map((j,i) => `<button class="carousel-dot${i===currentSlide?' active':''}" type="button" data-slide="${i}" aria-label="${translated('showPlayer',{name:nameText(j),season:seasonText(j)})}" aria-current="${i===currentSlide}"></button>`).join('');
   moveTo(currentSlide);
   syncPlayback();
 }
@@ -159,14 +161,14 @@ function renderGrid() {
   const searchTerms = $('#search').value.toLocaleLowerCase().trim().split(/\s+/);
   const collectionJerseys = jerseys.filter(j => collectionOf(j) === activeCollection);
   const visible = collectionJerseys.filter(j => {
-    const match = filter === 'all' || (filter === 'other' ? !/Forsberg|Näslund/.test(j.name) : j.name.includes(filter));
-    const searchText = `${j.name} ${j.number} ${j.season} ${j.kind} ${kindText(j)} ${teamName(j)}`.toLocaleLowerCase();
+    const match = filter === 'all' || (filter === 'other' ? !/Forsberg|Näslund/.test(nameText(j)) : nameText(j).includes(filter));
+    const searchText = `${nameText(j)} ${j.number} ${seasonText(j)} ${j.kind} ${kindText(j)} ${teamName(j)}`.toLocaleLowerCase();
     return match && searchTerms.every(term => searchText.includes(term));
   }).sort((a, b) => compareSeasons(a, b, $('#sort-order').value));
-  $('#jersey-grid').innerHTML = visible.map(j => `<article class="jersey-card"><button type="button" data-open="${j.id}" aria-label="${translated('viewNamedJersey',{name:j.name,season:j.season,number:j.number})}"><div class="card-photo">${jerseyImage(j,j.images[0],t('jerseyAlt',{name:j.name,season:j.season,team:teamName(j)}),'loading="lazy" decoding="async"')}<span class="card-number">#${j.number}</span><span class="photo-count">${translated('photos',{count:j.images.length})}</span></div><div class="card-meta"><span>${escapeHTML(j.season || t('unspecified'))}</span><span>${escapeHTML(activeCollection === 'other' ? teamName(j) : kindText(j))}</span></div><div class="card-footer"><h3>${escapeHTML(j.name)}</h3><span class="card-view">${translated('viewJersey')}</span></div></button></article>`).join('');
+  $('#jersey-grid').innerHTML = visible.map(j => `<article class="jersey-card"><button type="button" data-open="${j.id}" aria-label="${translated('viewNamedJersey',{name:nameText(j),season:seasonText(j),number:j.number})}"><div class="card-photo">${jerseyImage(j,j.images[0],t('jerseyAlt',{name:nameText(j),season:seasonText(j),team:teamName(j)}),'loading="lazy" decoding="async"')}<span class="card-number">#${j.number}</span><span class="photo-count">${translated('photos',{count:j.images.length})}</span></div><div class="card-meta"><span>${escapeHTML(seasonText(j) || t('unspecified'))}</span><span>${escapeHTML(activeCollection === 'other' ? teamName(j) : kindText(j))}</span></div><div class="card-footer"><h3>${escapeHTML(nameText(j))}</h3><span class="card-view">${translated('viewJersey')}</span></div></button></article>`).join('');
   $('#empty-results').hidden = visible.length !== 0;
   $('#result-status').textContent = t('shown',{count:visible.length});
-  $('#collection-count').textContent = t('count',{jerseys:collectionJerseys.length,players:new Set(collectionJerseys.map(j=>j.name)).size});
+  $('#collection-count').textContent = t('count',{jerseys:collectionJerseys.length,players:new Set(collectionJerseys.filter(j=>!j.unknownPlayer).map(j=>nameText(j))).size});
 }
 
 function researchDetails(jersey) {
@@ -176,7 +178,7 @@ function researchDetails(jersey) {
 
 function renderJerseyDetails(j) {
   const description = descriptionText(j);
-  $('#detail-content').innerHTML = `<div class="detail-layout"><div class="detail-photos">${j.images.map((path,i) => `<a id="detail-photo-${i}" href="${imageURL(path)}" target="_blank" rel="noopener" aria-label="${translated('openOriginalPhoto',{index:i+1})}">${jerseyImage(j,path,t('fullPhoto',{name:j.name,season:j.season,index:i+1}))}<span>${translated('photoOf',{index:i+1,total:j.images.length})} · ${translated('openOriginal')}</span></a>`).join('')}</div><div class="detail-info"><p class="eyebrow">${translated(collectionOf(j) === 'other' ? 'otherEyebrow' : 'detailEyebrow')}</p><h2 id="detail-title">${escapeHTML(j.name)}</h2><dl class="detail-facts"><div><dt>${translated('jerseyNumber')}</dt><dd>#${j.number}</dd></div><div><dt>${translated('season')}</dt><dd>${escapeHTML(j.season || t('unspecified'))}</dd></div><div><dt>${translated('team')}</dt><dd>${escapeHTML(teamName(j))}</dd></div><div><dt>${translated('jersey')}</dt><dd>${escapeHTML(kindText(j))}</dd></div></dl>${description ? `<p class="detail-description">${escapeHTML(description)}</p>` : `<p class="detail-muted">${translated('detailFallback')}</p>`}${researchDetails(j)}<div class="detail-thumbnails" aria-label="${translated('jumpPhotos')}">${j.images.map((path,i) => `<button type="button" data-detail-photo="${i}" aria-label="${translated('jumpPhoto',{index:i+1})}">${jerseyImage(j,path,t('photo',{index:i+1}))}</button>`).join('')}</div></div></div>`;
+  $('#detail-content').innerHTML = `<div class="detail-layout"><div class="detail-photos">${j.images.map((path,i) => `<a id="detail-photo-${i}" href="${imageURL(path)}" target="_blank" rel="noopener" aria-label="${translated('openOriginalPhoto',{index:i+1})}">${jerseyImage(j,path,t('fullPhoto',{name:nameText(j),season:seasonText(j),index:i+1}))}<span>${translated('photoOf',{index:i+1,total:j.images.length})} · ${translated('openOriginal')}</span></a>`).join('')}</div><div class="detail-info"><p class="eyebrow">${translated(collectionOf(j) === 'other' ? 'otherEyebrow' : 'detailEyebrow')}</p><h2 id="detail-title">${escapeHTML(nameText(j))}</h2><dl class="detail-facts"><div><dt>${translated('jerseyNumber')}</dt><dd>#${j.number}</dd></div><div><dt>${translated('season')}</dt><dd>${escapeHTML(seasonText(j) || t('unspecified'))}</dd></div><div><dt>${translated('team')}</dt><dd>${escapeHTML(teamName(j))}</dd></div><div><dt>${translated('jersey')}</dt><dd>${escapeHTML(kindText(j))}</dd></div></dl>${description ? `<p class="detail-description">${escapeHTML(description)}</p>` : `<p class="detail-muted">${translated('detailFallback')}</p>`}${researchDetails(j)}<div class="detail-thumbnails" aria-label="${translated('jumpPhotos')}">${j.images.map((path,i) => `<button type="button" data-detail-photo="${i}" aria-label="${translated('jumpPhoto',{index:i+1})}">${jerseyImage(j,path,t('photo',{index:i+1}))}</button>`).join('')}</div></div></div>`;
 }
 
 function openJersey(id, photo = 0) {

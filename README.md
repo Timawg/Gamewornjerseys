@@ -2,7 +2,7 @@
 
 A responsive, static gallery for the MoDo Hockey jersey collection. Includes an animated featured carousel, player and season search, filters, and accessible full-photo detail dialogs. Original photographs are displayed with rounded corners using CSS; the first Sundström JPG has been rotated losslessly to correct its orientation.
 
-The **MoDo Hockey** tab is selected by default and includes the featured carousel. **Övriga lag / Other teams** contains a simple grid for 19 jerseys from other clubs, with player names, numbers, teams, search, and the same full-photo detail views. Open `#other-teams` to link directly to this collection.
+The **MoDo Hockey** tab is selected by default and includes the featured carousel. **Övriga lag / Other teams** contains a simple grid for 32 jerseys from other clubs, with player names, numbers, teams, search, and the same full-photo detail views. Open `#other-teams` to link directly to this collection.
 
 Both grids default to newest season first. The **Sortera / Sort by** control switches between newest and oldest first, including when searching or filtering by player. Sorting uses the season's starting year and always places undated jerseys last. The featured carousel retains its curated order.
 
@@ -11,7 +11,7 @@ Swedish is the default language. The SV/EN controls switch the interface, jersey
 ## Content
 
 - `MODO MAPP/` holds the 23 jerseys and their original photographs and text files.
-- `Övriga Lag/` holds the 19 jerseys and 38 original photographs imported from the separate collection.
+- `Övriga Lag/` holds the 32 jerseys and 64 original photographs imported from the separate collection.
 - `collection.json` contains names, numbers verified from the photographs, seasons, photo order, and featured-player order. `featured: null` leaves a jersey out of the carousel.
 - `MODO MAPP-2/` is an earlier copy of `MODO MAPP/` and is excluded from the website build.
 
@@ -30,7 +30,7 @@ Open http://localhost:4173. No JavaScript packages or build dependencies are req
 
 ### Jersey history and statistics
 
-The 42 Swedish descriptions are stored in each jersey's `.txt` file. `translations/en.json` contains all 42 English descriptions and English source-link labels. The build checks that every jersey and source has a non-empty English translation. `research/sources.json` maps the jerseys to the sources shown beneath their detail text. Update both languages and their references when changing historical facts or statistics. Jersey detail links use `?jersey=jersey-11#modo` or `?jersey=other-16#other-teams`.
+The 55 Swedish descriptions are stored in each jersey's `.txt` file. `translations/en.json` contains all 55 English descriptions and English source-link labels. The build checks that every jersey and source has a non-empty English translation. `research/sources.json` maps the jerseys to the sources shown beneath their detail text. Update both languages and their references when changing historical facts or statistics. Jersey detail links use `?jersey=jersey-11#modo` or `?jersey=other-16#other-teams`.
 
 The research covers player history, season statistics, and historical context. Regular-season, playoff, and international statistics are distinguished. Uncertain dates remain explicit; season context does not establish that an individual jersey was worn in a particular match. The SV/EN control switches the full descriptions, carousel excerpts, source-link labels and interface. Swedish remains the default, and the visitor’s language choice is remembered.
 
@@ -47,3 +47,5 @@ The Gamewornjerseys identity uses a custom ivory hockey jersey icon with a coppe
 The MoDo logo is served by [MoDo Hockey's official website](https://www.modohockey.se/) from its [Sportality logo asset](https://sportality.cdn.s8y.se/team-logos/modo1_modo.svg). Club trademarks belong to their owners. This is an independent collector's archive.
 
 Barlow Condensed and Manrope fonts are bundled locally under the SIL Open Font License; see `assets/fonts/` for their licenses.
+
+The additional 13 jerseys imported from `Övriga tröjor 2` have brief Swedish and English descriptions based on the owner’s folder and file metadata. Original photos are copied without recompression. Unidentified players are labelled in the selected language and excluded from the named-player count; approximate and unknown seasons remain explicit.
