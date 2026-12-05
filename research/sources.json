@@ -305,6 +305,106 @@
     "akerstrom-stats": {
       "title": "Eurohockey: Roger Åkerströms grundserie- och slutspelsstatistik",
       "url": "https://www.eurohockey.com/player/3241-.html"
+    },
+    "new-burstrom-return": {
+      "title": "Sveriges Radio: Burström återvänder till Luleå",
+      "url": "https://www.sverigesradio.se/artikel/844209"
+    },
+    "new-lulea-captains": {
+      "title": "SVT: Luleås historiska lagkaptener",
+      "url": "https://www.svt.se/nyheter/lokalt/norrbotten/lulea-hockey-byter-lagkapten"
+    },
+    "new-strandberg-career": {
+      "title": "Eurohockey: Anders Strandbergs klubbar",
+      "url": "https://www.eurohockey.com/player/10455-anders-strandberg.html"
+    },
+    "new-hammarby-archive": {
+      "title": "Hammarby Hockeyhistoria: Anders Strandberg",
+      "url": "https://hifhockeyhistoria.se/Historia/fakta/spelare.html"
+    },
+    "new-boden-history": {
+      "title": "Hockeyettan: Bodens klubbhistoria",
+      "url": "https://www.hockeyettan.se/2021/04/05/motstandarpresentation-boden/"
+    },
+    "new-zetterberg-timra": {
+      "title": "Timrå IK: Henrik Zetterberg och avancemanget 2000",
+      "url": "https://www.timraik.se/article/mkhatfs-43ei1/view"
+    },
+    "new-zetterberg-olympics": {
+      "title": "Sveriges Olympiska Kommitté: Henrik Zetterberg",
+      "url": "https://sok.se/idrottare/idrottare/h/henrik-zetterberg.html"
+    },
+    "new-frolunda-history": {
+      "title": "Frölunda HC: Säsongshistorik, 2003/04",
+      "url": "https://www.frolundahockey.com/alla-sasonger"
+    },
+    "new-wallin-lockout": {
+      "title": "TT/Aftonbladet: Wallin i Luleå under lockouten",
+      "url": "https://www.aftonbladet.se/sportbladet/a/On8xOO/niclas-wallin-sankte-sitt-ganla-lag"
+    },
+    "new-wallin-brynas": {
+      "title": "Sveriges Radio: Wallins bakgrund i Brynäs",
+      "url": "https://www.sverigesradio.se/artikel/478373"
+    },
+    "new-carolina-cup": {
+      "title": "NHL Records: Carolinas Stanley Cup-lag 2006",
+      "url": "https://records.nhl.com/playoff-summary/stanley-cup-winner?season=20052006"
+    },
+    "new-crif-history": {
+      "title": "Clemensnäs HC: Klubbhistorik",
+      "url": "https://clemensnashc.web.sportadmin.se/sida/?ID=548024"
+    },
+    "new-ronnskar-history": {
+      "title": "Rönnskär Railcare IF: CRIF bildas 1972",
+      "url": "https://www.ronnskarrailcare.se/sida/?ID=523307"
+    },
+    "new-lulea-finns": {
+      "title": "Luleå Hockey: Föreningens finländska spelare",
+      "url": "https://www.luleahockey.se/article/j69oajaux-30c4d/view"
+    },
+    "new-mettovaara-transfer": {
+      "title": "Kaleva: Mettovaara till Kärpät, maj 2002",
+      "url": "https://www.kaleva.fi/mettovaara-karppiin/2295105"
+    },
+    "new-mettovaara-career": {
+      "title": "MTV: Mettovaaras internationella spelarkarriär",
+      "url": "https://www.mtvuutiset.fi/artikkeli/timanttiset-kiekkokommentaattorit-mtv3lle/3838418"
+    },
+    "new-jonsson-programme": {
+      "title": "Matchprogram: Djurgården–Luleå, 23 mars 1993",
+      "url": "https://difhistoria.se/wp-content/uploads/Matchprogram-Ishockey-Herr-1993-03-23-Djurgardens-IF-Lulea-HF.pdf#page=32"
+    },
+    "new-jonsson-champion": {
+      "title": "HockeyNews: Stefan Jonsson i Luleås guldlag 1996",
+      "url": "https://hockeynews.se/nyheter/profilerna-infor-avgorandet-stan-kommer-att-explodera"
+    },
+    "new-kaif-roster": {
+      "title": "Eurohockey: Kågedalens AIF:s spelarregister 1980/81",
+      "url": "https://www.eurohockey.com/club/1557-kgedalens-aif.html?league=18"
+    },
+    "new-kaif-history": {
+      "title": "Kågedalens AIF: Föreningens historia",
+      "url": "https://kaif.web.sportadmin.se/sida/?ID=469213"
+    },
+    "new-vasby-promotion": {
+      "title": "Väsby Hockey: Miraklet på is 1987",
+      "url": "https://www.hockeyettan.se/vasby-ik/foreningen/miraklet-pa-is/"
+    },
+    "new-vasby-history": {
+      "title": "SHL: Sagan om Vilda Väsby",
+      "url": "https://www.shl.se/article/cg5at7b-403dd/view"
+    },
+    "new-lindstrom-brynas-years": {
+      "title": "Ishockeyproffs: Willy Lindströms karriär",
+      "url": "https://ishockeyproffs.se/spelare/willy-lindstrom"
+    },
+    "new-lindstrom-programme": {
+      "title": "Matchprogram: Willy Lindström som motståndarprofil 1988",
+      "url": "https://difhistoria.se/wp-content/uploads/Matchprogram-Ishockey-Herr-1988-03-13-Djurgardens-IF-Brynas-IF.pdf#page=48"
+    },
+    "new-lindstrom-leader": {
+      "title": "Brynäs IF: Staffan Tholson om Willy Lindström",
+      "url": "https://www.brynas.se/article/gcz7ains0-1ekad/view"
     }
   },
   "jerseys": {
@@ -492,18 +592,57 @@
       "lilljebjorn",
       "lilljebjorn-program"
     ],
-    "other-20": [],
-    "other-21": [],
-    "other-22": [],
-    "other-23": [],
-    "other-24": [],
-    "other-25": [],
-    "other-26": [],
-    "other-27": [],
-    "other-28": [],
-    "other-29": [],
-    "other-30": [],
-    "other-31": [],
-    "other-32": []
+    "other-20": [
+      "new-burstrom-return",
+      "new-lulea-captains"
+    ],
+    "other-21": [
+      "new-strandberg-career",
+      "new-hammarby-archive"
+    ],
+    "other-22": [
+      "new-boden-history"
+    ],
+    "other-23": [
+      "new-boden-history"
+    ],
+    "other-24": [
+      "new-zetterberg-timra",
+      "new-zetterberg-olympics"
+    ],
+    "other-25": [
+      "new-frolunda-history"
+    ],
+    "other-26": [
+      "new-wallin-lockout",
+      "new-wallin-brynas",
+      "new-carolina-cup"
+    ],
+    "other-27": [
+      "new-crif-history",
+      "new-ronnskar-history"
+    ],
+    "other-28": [
+      "new-lulea-finns",
+      "new-mettovaara-transfer",
+      "new-mettovaara-career"
+    ],
+    "other-29": [
+      "new-jonsson-programme",
+      "new-jonsson-champion"
+    ],
+    "other-30": [
+      "new-kaif-roster",
+      "new-kaif-history"
+    ],
+    "other-31": [
+      "new-vasby-promotion",
+      "new-vasby-history"
+    ],
+    "other-32": [
+      "new-lindstrom-brynas-years",
+      "new-lindstrom-programme",
+      "new-lindstrom-leader"
+    ]
   }
 }

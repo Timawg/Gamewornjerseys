@@ -48,4 +48,4 @@ The MoDo logo is served by [MoDo Hockey's official website](https://www.modohock
 
 Barlow Condensed and Manrope fonts are bundled locally under the SIL Open Font License; see `assets/fonts/` for their licenses.
 
-The additional 13 jerseys imported from `Övriga tröjor 2` have brief Swedish and English descriptions based on the owner’s folder and file metadata. Original photos are copied without recompression. Unidentified players are labelled in the selected language and excluded from the named-player count; approximate and unknown seasons remain explicit.
+The additional 13 jerseys imported from `Övriga tröjor 2` have researched Swedish and English histories with source links. These entries focus on careers, club history and notable achievements, without season statistics or physical appearance descriptions. Dates, player attribution and photo-matching claims for individual jerseys follow the collection owner’s records. Unidentified players and approximate dates remain explicit.
